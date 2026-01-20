@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export const CategorySchema = z.object({
-  id: z.string().uuid(),
+  id: z.string().min(1),
   name: z.string().min(1, 'Category name is required'),
   color: z.string().regex(/^#[0-9A-Fa-f]{6}$/, 'Invalid color format'),
   order: z.number().int().min(0),

@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export const PrioritySchema = z.object({
-  id: z.string().uuid(),
+  id: z.string().min(1),
   label: z.string().min(1, 'Priority label is required'),
   color: z.string().regex(/^#[0-9A-Fa-f]{6}$/, 'Invalid color format'),
   order: z.number().int().min(0),

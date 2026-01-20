@@ -5,7 +5,7 @@ export const TaskStatusSchema = z.enum(['todo', 'doing', 'done']);
 export const RecurrenceTypeSchema = z.enum(['daily', 'weekly', 'monthly', 'custom']);
 
 export const ReminderSchema = z.object({
-  id: z.string().uuid(),
+  id: z.string().min(1),
   time: z.string().datetime({ offset: true }).or(z.string()),
   enabled: z.boolean(),
   lastTriggeredAt: z.string().optional(),
@@ -84,9 +84,9 @@ export const CategorySpecificFieldsSchema = z.union([
 ]).optional();
 
 export const TaskSchema = z.object({
-  id: z.string().uuid(),
+  id: z.string().min(1),
   title: z.string().min(1, 'Title is required'),
-  categoryId: z.string().uuid(),
+  categoryId: z.string().min(1),
   priority: z.string(),
   status: TaskStatusSchema,
   createdAt: z.string(),
@@ -95,7 +95,7 @@ export const TaskSchema = z.object({
   dueAt: z.string().optional(),
   reminders: z.array(ReminderSchema).optional(),
   recurrence: RecurrenceRuleSchema.optional(),
-  parentTaskId: z.string().uuid().optional(),
+  parentTaskId: z.string().min(1).optional(),
   completedInstances: z.array(z.string()).optional(),
   categoryFields: z.record(z.string(), z.unknown()).optional(),
 });
